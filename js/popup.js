@@ -13,9 +13,9 @@
   /* ---------- Ajustes ---------- */
   var INICIO_FIESTAS = new Date(2026, 11, 22); // 22 de diciembre de 2026 (mes 11 = diciembre)
   var FIN_FIESTAS = new Date(2027, 0, 7);      // 7 de enero de 2027 (mes 0 = enero)
-  var SEGUNDOS_ESPERA = 8;                  // aparece a los 8 segundos...
+  var SEGUNDOS_ESPERA = 1;                  // aparece apenas se abre la página (1 segundo)...
   var PORCENTAJE_SCROLL = 0.4;              // ...o al bajar el 40% de la página
-  var DIAS_SIN_MOSTRAR = 3;                 // si lo cierran, no vuelve por 3 días
+  var DIAS_SIN_MOSTRAR = 0;                 // vuelve a salir en cada visita nueva (una vez por visita)
   var PAGINAS_SIN_POPUP = ['contacto.html'];
 
   var MENSAJES = [
