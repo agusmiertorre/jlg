@@ -4,14 +4,15 @@
    CÓMO EDITARLO:
    - Los textos de cada cartel están en la lista MENSAJES, más abajo.
    - Para cambiar la novedad del mes, editá el cartel "novedades".
-   - El saludo de fiestas se muestra solo hasta la fecha FIN_FIESTAS.
-     Después, el cartel va rotando entre los otros (uno distinto por visita).
+   - El saludo de fiestas se muestra solo entre INICIO_FIESTAS y FIN_FIESTAS.
+     El resto del tiempo, el cartel va rotando entre los otros (uno distinto por visita).
    ========================================================================== */
 (function () {
   'use strict';
 
   /* ---------- Ajustes ---------- */
-  var FIN_FIESTAS = new Date(2027, 0, 7);  // 7 de enero de 2027 (mes 0 = enero)
+  var INICIO_FIESTAS = new Date(2026, 11, 22); // 22 de diciembre de 2026 (mes 11 = diciembre)
+  var FIN_FIESTAS = new Date(2027, 0, 7);      // 7 de enero de 2027 (mes 0 = enero)
   var SEGUNDOS_ESPERA = 8;                  // aparece a los 8 segundos...
   var PORCENTAJE_SCROLL = 0.4;              // ...o al bajar el 40% de la página
   var DIAS_SIN_MOSTRAR = 3;                 // si lo cierran, no vuelve por 3 días
@@ -68,7 +69,7 @@
   var hoy = new Date();
   var mensaje = null;
 
-  if (hoy < FIN_FIESTAS) {
+  if (hoy >= INICIO_FIESTAS && hoy < FIN_FIESTAS) {
     mensaje = MENSAJES.filter(function (m) { return m.soloFiestas; })[0];
   } else {
     var rotativos = MENSAJES.filter(function (m) {
