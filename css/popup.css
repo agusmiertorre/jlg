@@ -1,0 +1,142 @@
+/* ==========================================================================
+   JLG — Ventana emergente (mismo estilo que la de Escuela del Sol)
+   ========================================================================== */
+
+.jlg-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9, 40, 56, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .35s ease, visibility .35s ease;
+}
+.jlg-popup-overlay.is-open { opacity: 1; visibility: visible; }
+
+.jlg-popup {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 22px 22px 18px;
+  background: var(--white, #fff);
+  border-top: 5px solid var(--blue, #1CADE4);
+  border-radius: 16px;
+  box-shadow: 0 18px 44px rgba(9, 40, 56, 0.28);
+  font-family: var(--font, 'Poppins', sans-serif);
+  color: var(--text, #1C2530);
+  text-align: center;
+  transform: translateY(16px) scale(.97);
+  transition: transform .35s ease;
+}
+.jlg-popup-overlay.is-open .jlg-popup { transform: none; }
+
+.jlg-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: none;
+  color: var(--gray-mid, #6B7785);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.jlg-popup-close:hover { color: var(--blue-dark, #0E3A56); }
+
+/* Tres fotitos inclinadas tipo polaroid */
+.jlg-popup-photos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 96px;
+  margin: 4px 0 14px;
+}
+.jlg-popup-photos img {
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border: 3px solid #fff;
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(9, 40, 56, .22);
+}
+.jlg-popup-photos img:nth-child(1) { transform: rotate(-7deg) translateX(8px); }
+.jlg-popup-photos img:nth-child(2) { position: relative; z-index: 1; width: 88px; height: 88px; }
+.jlg-popup-photos img:nth-child(3) { transform: rotate(6deg) translateX(-8px); }
+
+/* Fiestas: foto del equipo en círculo */
+.jlg-popup-team {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin: 4px 0 14px;
+}
+.jlg-popup-team img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--blue, #1CADE4);
+  box-shadow: 0 6px 16px rgba(9, 40, 56, .25);
+}
+.jlg-popup-team span {
+  position: absolute;
+  color: #E9B949;
+  font-size: 14px;
+  animation: jlgTwinkle 2.4s ease-in-out infinite;
+}
+@keyframes jlgTwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+
+.jlg-popup-title {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--blue-dark, #0E3A56);
+}
+.jlg-popup-text {
+  margin: 0 0 16px;
+  font-size: .86rem;
+  line-height: 1.5;
+  color: var(--text-soft, #4A5561);
+}
+
+.jlg-popup-btn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--blue, #1CADE4);
+  color: #fff;
+  font-size: .88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 0 0 4px var(--blue-pale, #E6F7FD);
+  transition: background .2s, transform .2s;
+}
+.jlg-popup-btn:hover { background: var(--blue-dark, #0E3A56); transform: translateY(-1px); }
+
+.jlg-popup-later {
+  display: block;
+  margin: 12px auto 0;
+  border: 0;
+  background: none;
+  color: var(--gray-mid, #6B7785);
+  font-family: inherit;
+  font-size: .76rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.jlg-popup-later:hover { color: var(--blue-dark, #0E3A56); }
+
+@media (max-width: 480px) {
+  .jlg-popup { max-width: 320px; padding: 20px 18px 16px; }
+  .jlg-popup-photos img { width: 70px; height: 70px; }
+  .jlg-popup-photos img:nth-child(2) { width: 76px; height: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jlg-popup, .jlg-popup-overlay, .jlg-popup-team span { transition: none; animation: none; }
+}
