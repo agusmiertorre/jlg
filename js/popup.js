@@ -4,7 +4,8 @@
    CÓMO EDITARLO:
    - Los textos de cada cartel están en la lista MENSAJES, más abajo.
    - Para cambiar la novedad del mes, editá el cartel "novedades".
-   - El saludo de fiestas se muestra solo entre INICIO_FIESTAS y FIN_FIESTAS.
+   - Los saludos de fiestas son imágenes; cada una tiene sus fechas en 'fechas'.
+     Entre INICIO_FIESTAS y FIN_FIESTAS no se muestran los carteles comunes.
      El resto del tiempo, el cartel va rotando entre los otros (uno distinto por visita).
    ========================================================================== */
 (function () {
@@ -19,13 +20,35 @@
   var PAGINAS_SIN_POPUP = ['contacto.html'];
 
   var MENSAJES = [
+    /* Saludos de fiestas: solo una imagen, cada una en sus fechas.
+       Las fechas son [desde, hasta] inclusive, como 'AAAA-MM-DD'. */
     {
-      id: 'fiestas',
+      id: 'navidad',
       soloFiestas: true,
-      equipo: 'assets/img/galeria/equipo-circulo.jpg',
-      titulo: '¡Felices fiestas!',
-      texto: 'Gracias por acompañarnos este año. Todo el equipo de JLG les desea una feliz Navidad y un próspero 2027.',
-      boton: { texto: 'Escribinos →', link: 'contacto.html' }
+      imagen: 'assets/img/fiestas/feliz-navidad.jpg',
+      alt: 'Feliz Navidad — JLG Logistic Group',
+      fechas: [['2026-12-22', '2026-12-23'], ['2026-12-25', '2026-12-29']]
+    },
+    {
+      id: 'nochebuena',
+      soloFiestas: true,
+      imagen: 'assets/img/fiestas/nochebuena.jpg',
+      alt: 'Nochebuena — JLG Logistic Group',
+      fechas: [['2026-12-24', '2026-12-24']]
+    },
+    {
+      id: 'brindemos',
+      soloFiestas: true,
+      imagen: 'assets/img/fiestas/brindemos.jpg',
+      alt: 'Brindemos por lo que viene — JLG Logistic Group',
+      fechas: [['2026-12-30', '2026-12-31']]
+    },
+    {
+      id: 'anonuevo',
+      soloFiestas: true,
+      imagen: 'assets/img/fiestas/feliz-ano-nuevo.jpg',
+      alt: 'Feliz Año Nuevo — JLG Logistic Group',
+      fechas: [['2027-01-01', '2027-01-06']]
     },
     {
       id: 'espacio',
@@ -69,8 +92,19 @@
   var hoy = new Date();
   var mensaje = null;
 
-  if (hoy >= INICIO_FIESTAS && hoy < FIN_FIESTAS) {
-    mensaje = MENSAJES.filter(function (m) { return m.soloFiestas; })[0];
+  function hoyTexto() {
+    var d = hoy;
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  var fecha = hoyTexto();
+  var saludo = MENSAJES.filter(function (m) {
+    return m.soloFiestas && m.fechas.some(function (r) { return fecha >= r[0] && fecha <= r[1]; });
+  })[0];
+
+  if (saludo) {
+    mensaje = saludo;
+  } else if (hoy >= INICIO_FIESTAS && hoy < FIN_FIESTAS) {
+    return; // en fiestas, si un día no tiene saludo asignado, no se muestra nada
   } else {
     var rotativos = MENSAJES.filter(function (m) {
       return !m.soloFiestas && m.boton.link.toLowerCase() !== pagina; // no promocionar la página en la que ya está
@@ -89,6 +123,17 @@
     return d.innerHTML;
   }
 
+  var overlay = document.createElement('div');
+  overlay.className = 'jlg-popup-overlay';
+
+  if (mensaje.imagen) {
+    overlay.className += ' is-image';
+    overlay.innerHTML =
+      '<div class="jlg-popup jlg-popup-image" role="dialog" aria-modal="true" aria-label="' + escapar(mensaje.alt) + '">' +
+        '<button type="button" class="jlg-popup-close" aria-label="Cerrar">&times;</button>' +
+        '<img src="' + mensaje.imagen + '" alt="' + escapar(mensaje.alt) + '">' +
+      '</div>';
+  } else {
   var media;
   if (mensaje.equipo) {
     media = '<div class="jlg-popup-team">' +
@@ -103,8 +148,6 @@
     '</div>';
   }
 
-  var overlay = document.createElement('div');
-  overlay.className = 'jlg-popup-overlay';
   overlay.innerHTML =
     '<div class="jlg-popup" role="dialog" aria-modal="true" aria-labelledby="jlgPopupTitulo">' +
       '<button type="button" class="jlg-popup-close" aria-label="Cerrar">&times;</button>' +
@@ -114,6 +157,7 @@
       '<a class="jlg-popup-btn" href="' + mensaje.boton.link + '">' + escapar(mensaje.boton.texto) + '</a>' +
       '<button type="button" class="jlg-popup-later">Ahora no</button>' +
     '</div>';
+  }
 
   /* ---------- Abrir / cerrar ---------- */
   var abierto = false;

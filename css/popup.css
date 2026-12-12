@@ -140,3 +140,37 @@
 @media (prefers-reduced-motion: reduce) {
   .jlg-popup, .jlg-popup-overlay, .jlg-popup-team span { transition: none; animation: none; }
 }
+
+/* ---------- Saludos de fiestas: solo imagen, chico y delicado ---------- */
+.jlg-popup-overlay.is-image { background: rgba(9, 40, 56, 0.35); }
+.jlg-popup.jlg-popup-image {
+  max-width: 400px;
+  padding: 0;
+  border-top: 0;
+  background: transparent;
+  border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(9, 40, 56, 0.35);
+  overflow: visible;
+}
+.jlg-popup-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.jlg-popup-image .jlg-popup-close {
+  top: -11px;
+  right: -11px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--blue-dark, #0E3A56);
+  font-size: 17px;
+  line-height: 26px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+  z-index: 2;
+}
+@media (max-width: 480px) {
+  .jlg-popup.jlg-popup-image { max-width: 86vw; padding: 0; }
+}
