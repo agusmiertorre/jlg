@@ -5,7 +5,7 @@
    - Los textos de cada cartel están en la lista MENSAJES, más abajo.
    - Para cambiar la novedad del mes, editá el cartel "novedades".
    - Los saludos de fiestas son imágenes; cada una tiene sus fechas en 'fechas'.
-     Entre INICIO_FIESTAS y FIN_FIESTAS no se muestran los carteles comunes.
+     Los demás días se muestran los carteles comunes.
      El resto del tiempo, el cartel va rotando entre los otros (uno distinto por visita).
    ========================================================================== */
 (function () {
@@ -27,7 +27,7 @@
       soloFiestas: true,
       imagen: 'assets/img/fiestas/feliz-navidad.jpg',
       alt: 'Feliz Navidad — JLG Logistic Group',
-      fechas: [['2026-12-22', '2026-12-23'], ['2026-12-25', '2026-12-29']]
+      fechas: [['2026-12-25', '2026-12-25']]
     },
     {
       id: 'nochebuena',
@@ -41,14 +41,14 @@
       soloFiestas: true,
       imagen: 'assets/img/fiestas/brindemos.jpg',
       alt: 'Brindemos por lo que viene — JLG Logistic Group',
-      fechas: [['2026-12-30', '2026-12-31']]
+      fechas: [['2026-12-31', '2026-12-31']]
     },
     {
       id: 'anonuevo',
       soloFiestas: true,
       imagen: 'assets/img/fiestas/feliz-ano-nuevo.jpg',
       alt: 'Feliz Año Nuevo — JLG Logistic Group',
-      fechas: [['2027-01-01', '2027-01-06']]
+      fechas: [['2027-01-01', '2027-01-01']]
     },
     {
       id: 'espacio',
@@ -103,8 +103,6 @@
 
   if (saludo) {
     mensaje = saludo;
-  } else if (hoy >= INICIO_FIESTAS && hoy < FIN_FIESTAS) {
-    return; // en fiestas, si un día no tiene saludo asignado, no se muestra nada
   } else {
     var rotativos = MENSAJES.filter(function (m) {
       return !m.soloFiestas && m.boton.link.toLowerCase() !== pagina; // no promocionar la página en la que ya está
