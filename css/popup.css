@@ -144,7 +144,7 @@
 /* ---------- Saludos de fiestas: solo imagen, chico y delicado ---------- */
 .jlg-popup-overlay.is-image { background: rgba(9, 40, 56, 0.35); }
 .jlg-popup.jlg-popup-image {
-  max-width: 400px;
+  max-width: 300px;
   padding: 0;
   border-top: 0;
   background: transparent;
@@ -172,5 +172,5 @@
   z-index: 2;
 }
 @media (max-width: 480px) {
-  .jlg-popup.jlg-popup-image { max-width: 86vw; padding: 0; }
+  .jlg-popup.jlg-popup-image { max-width: 72vw; padding: 0; }
 }
